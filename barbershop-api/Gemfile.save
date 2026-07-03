@@ -1,0 +1,48 @@
+source "https://rubygems.org"
+ruby "3.2.4"
+
+# Core
+gem "rails", "~> 8.0.0"
+gem "pg", "~> 1.5"               # PostgreSQL 16.x
+gem "puma", ">= 5.0"
+gem "bootsnap", require: false
+
+# API & Auth
+gem "rack-cors"                   # CORS untuk Next.js
+gem "jwt"                         # JSON Web Token
+gem "bcrypt", "~> 3.1.7"
+
+# Serialization
+gem "blueprinter"
+gem "oj"
+
+# Utilities
+gem "kaminari"                    # Pagination
+
+gem "ransack"                     # Search & filter
+
+# Background Jobs
+gem "sidekiq", "~> 7.0"
+nano Gemfilegem "redis", "~> 5.0"
+
+# Notifications
+gem "twilio-ruby"                 # SMS konfirmasi booking
+
+group :development, :test do
+  gem "debug", platforms: %i[mri windows]
+  gem "rspec-rails", "~> 6.0"
+  gem "factory_bot_rails"
+  gem "faker"
+  gem "shoulda-matchers"
+  gem "database_cleaner-active_record"
+end
+
+group :development do
+  gem "rubocop-rails-omakase", require: false
+  gem "annotate"
+  gem "bullet"
+end
+
+group :production do
+  gem "lograge"
+end
